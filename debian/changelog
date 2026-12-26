@@ -1,3 +1,11 @@
+raye-apps (1.1.0~dev4) resolute; urgency=medium
+
+  * Task Manager: short names for graphics cards, and no scale or empty graph
+    for a card whose driver gives no load.
+  * Task Manager: CD and floppy drives are no longer among the disks.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Sat, 26 Dec 2026 12:31:58 +0000
+
 raye-apps (1.1.0~dev3) resolute; urgency=medium
 
   * Clock: the round buttons are glossy in the Glass look and square in Tiles.

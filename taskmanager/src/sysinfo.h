@@ -84,7 +84,8 @@ QList<DiskCounters> parseDiskStats(const QByteArray &text);
 // The disks a person would call disks: the names under <sysRoot>/block
 // that have a device behind them. Partitions are not there, and loop,
 // ram, zram and the encrypted mappings have no device. A drive with no
-// medium in it is not listed either.
+// medium in it is not listed either, and neither are CD and floppy drives:
+// an old PC reports a floppy drive even when none is connected.
 QStringList physicalDisks(const QString &sysRoot);
 
 struct DiskInfo {
@@ -147,7 +148,7 @@ qulonglong parseUptime(const QByteArray &text);
 struct GpuInfo {
     QString card; // card0
     QString slot; // 0000:01:00.0, as the uevent names it
-    QString name;
+    QString name; // short, see shortGpuName
     QString driver;
     int busyPercent = -1; // -1: the driver does not say
     qulonglong vramUsed = 0;
@@ -179,5 +180,10 @@ void applyNvidia(QList<GpuInfo> &cards, const QList<NvidiaReading> &readings);
 
 // "Vendor Device" for two hex ids, from pci.ids. Empty when unknown.
 QString pciName(const QByteArray &pciIds, const QString &vendor, const QString &device);
+
+// The name on the box from the name in pci.ids: "GeForce 7300 GT" from
+// "NVIDIA Corporation G73 [GeForce 7300 GT]". A card with no such name
+// keeps its chip after the maker in short: "AMD Raphael".
+QString shortGpuName(const QString &fullName);
 
 } // namespace Raye::TaskManager

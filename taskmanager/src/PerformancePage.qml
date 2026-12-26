@@ -53,6 +53,9 @@ Item {
     readonly property var disk: find(performance.disks, current)
     readonly property var adapter: find(performance.adapters, current)
     readonly property var gpu: find(performance.gpus, current)
+    // a graphics card whose driver does not say how busy it is has no graph,
+    // and then no scale either: a "100%" alone reads as a busy card
+    readonly property bool measured: !gpu || gpu.busy >= 0
 
     function adapterTitle(a) {
         return a.wifi ? i18nc("@title a wireless network adapter", "Wi-Fi") : i18nc("@title a wired network adapter", "Ethernet")
@@ -147,7 +150,10 @@ Item {
                             required property int index
                             key: device.key
                             title: i18nc("@title a graphics card and its number", "GPU %1", index)
-                            detail: device.name + "\n" + (device.busy >= 0 ? Fmt.percent(device.busy) : "")
+                            // on a line of its own: a long name is shortened, not cut
+                            detail: device.name
+                            reading: device.busy >= 0 ? Fmt.percent(device.busy) : ""
+                            measured: device.busy >= 0
                             values: device.history
                             tint: page.gpuColor
                         }
@@ -193,6 +199,7 @@ Item {
 
                     RowLayout {
                         Layout.fillWidth: true
+                        visible: page.measured
                         QQC2.Label {
                             Layout.fillWidth: true
                             text: page.current === "cpu" ? i18nc("@label above the processor graph", "% Utilization")
@@ -242,7 +249,7 @@ Item {
                         id: bigGraph
                         Layout.fillWidth: true
                         Layout.preferredHeight: Math.max(200, page.height * 0.42)
-                        visible: !page.coresShown && (!page.gpu || page.gpu.busy >= 0)
+                        visible: !page.coresShown && page.measured
                         values: page.current === "cpu" ? page.performance.cpuHistory
                               : page.current === "memory" ? page.performance.memoryHistory
                               : page.disk ? page.disk.history
@@ -255,7 +262,7 @@ Item {
 
                     QQC2.Label {
                         Layout.fillWidth: true
-                        visible: !!page.gpu && page.gpu.busy < 0
+                        visible: !page.measured
                         wrapMode: Text.Wrap
                         text: i18nc("@info", "The driver of this graphics card does not say how busy it is.")
                         color: Tokens.textSecondary
@@ -396,9 +403,10 @@ Item {
                     [i18nc("@label", "IPv4 address:"), adapter.ipv4 || "—"],
                     [i18nc("@label", "IPv6 address:"), adapter.ipv6 || "—"]]
         if (gpu)
-            return [[i18nc("@label", "Driver:"), gpu.driver],
-                    [i18nc("@label", "Dedicated memory:"), gpu.vramTotal > 0
-                        ? i18nc("@info used of total", "%1 of %2", Fmt.bytes(gpu.vramUsed), Fmt.bytes(gpu.vramTotal)) : "—"]]
+            // memory only when the driver gives it: many cards have none of their own
+            return [[i18nc("@label", "Driver:"), gpu.driver]].concat(gpu.vramTotal > 0
+                ? [[i18nc("@label", "Dedicated memory:"),
+                    i18nc("@info used of total", "%1 of %2", Fmt.bytes(gpu.vramUsed), Fmt.bytes(gpu.vramTotal))]] : [])
         return []
     }
 
@@ -408,8 +416,11 @@ Item {
         property string key
         property string title
         property string detail
+        property string reading
         property var values: []
         property real maximum: 100
+        // false: the driver gives no reading, so the name takes the graph's place
+        property bool measured: true
         property color tint: Tokens.accent
 
         Layout.fillWidth: true
@@ -435,6 +446,7 @@ Item {
             Graph {
                 Layout.preferredWidth: 72
                 Layout.preferredHeight: 48
+                visible: tile.measured
                 grid: false
                 values: tile.values
                 maximum: tile.maximum
@@ -455,6 +467,12 @@ Item {
                     elide: Text.ElideRight
                     maximumLineCount: 2
                     text: tile.detail
+                    color: Tokens.textSecondary
+                    font: Tokens.caption
+                }
+                QQC2.Label {
+                    visible: text.length > 0
+                    text: tile.reading
                     color: Tokens.textSecondary
                     font: Tokens.caption
                 }

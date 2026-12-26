@@ -5,7 +5,10 @@
 
 #include <QDir>
 #include <QFile>
+#include <QRegularExpression>
 #include <QSet>
+
+#include <utility>
 
 namespace Raye::TaskManager
 {
@@ -138,8 +141,12 @@ QStringList physicalDisks(const QString &sysRoot)
     QStringList out;
     const QDir block(sysRoot + QStringLiteral("/block"));
     const QStringList names = block.entryList(QDir::Dirs | QDir::NoDotAndDotDot | QDir::System, QDir::Name);
+    static const QRegularExpression discOrFloppy(QStringLiteral("^(sr|fd)\\d+$"));
     for (const QString &name : names) {
-        // a drive with nothing in it (an empty CD tray) has a size of 0
+        if (discOrFloppy.match(name).hasMatch()) {
+            continue;
+        }
+        // a drive with nothing in it (an empty card reader) has a size of 0
         if (QFileInfo::exists(block.filePath(name + QStringLiteral("/device")))
             && readNumber(block.filePath(name + QStringLiteral("/size"))) > 0) {
             out.append(name);
@@ -340,6 +347,26 @@ QString pciName(const QByteArray &pciIds, const QString &vendor, const QString &
     return {};
 }
 
+QString shortGpuName(const QString &fullName)
+{
+    const qsizetype open = fullName.lastIndexOf(QLatin1Char('['));
+    if (open >= 0 && fullName.endsWith(QLatin1Char(']'))) {
+        const QString inside = fullName.mid(open + 1, fullName.size() - open - 2).trimmed();
+        return inside.isEmpty() ? fullName : inside;
+    }
+    static const std::pair<QLatin1String, QLatin1String> makers[] = {
+        {QLatin1String("Advanced Micro Devices, Inc. [AMD/ATI] "), QLatin1String("AMD ")},
+        {QLatin1String("Intel Corporation "), QLatin1String("Intel ")},
+        {QLatin1String("NVIDIA Corporation "), QLatin1String("NVIDIA ")},
+    };
+    for (const auto &[maker, brief] : makers) {
+        if (fullName.startsWith(maker)) {
+            return brief + fullName.mid(maker.size());
+        }
+    }
+    return fullName;
+}
+
 QList<GpuInfo> readGpus(const QString &sysRoot, const QByteArray &pciIds)
 {
     QList<GpuInfo> out;
@@ -368,7 +395,7 @@ QList<GpuInfo> readGpus(const QString &sysRoot, const QByteArray &pciIds)
                 g.slot = QString::fromUtf8(line.mid(14)).trimmed().toLower();
             }
         }
-        g.name = pciName(pciIds, vendor, readLine(dev + QStringLiteral("device")));
+        g.name = shortGpuName(pciName(pciIds, vendor, readLine(dev + QStringLiteral("device"))));
         if (g.name.isEmpty()) {
             g.name = g.driver;
         }

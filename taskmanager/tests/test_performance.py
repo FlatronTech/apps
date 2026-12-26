@@ -45,6 +45,28 @@ class Performance(unittest.TestCase):
     def test_the_single_graph_stays_when_the_option_is_off(self):
         self.assertRegex(self.page, r"id: bigGraph[\s\S]*?visible: !page\.coresShown")
 
+    def test_a_card_with_no_reading_shows_no_scale_and_no_empty_graph(self):
+        # a "100%" with no graph under it reads as a card that is fully busy
+        self.assertRegex(self.page, r"readonly property bool measured: !gpu \|\| gpu\.busy >= 0")
+        scale = self.page.index('"@label the top of a graph"')
+        row = self.page.rindex("RowLayout {", 0, scale)
+        self.assertIn("visible: page.measured", self.page[row:scale])
+        self.assertRegex(self.page, r"id: bigGraph[\s\S]*?visible: !page\.coresShown && page\.measured")
+        self.assertIn("measured: device.busy >= 0", self.page)
+        tile = self.page[self.page.index("component Tile:"):]
+        self.assertRegex(tile, r"Graph \{[^}]*visible: tile\.measured")
+
+    def test_a_long_card_name_is_shortened_on_its_own_line(self):
+        # Qt does not shorten a text that has a line break in it
+        self.assertNotRegex(self.page, r"detail: device\.busy[^\n]*\\n")
+        self.assertIn('reading: device.busy >= 0 ? Fmt.percent(device.busy) : ""', self.page)
+
+    def test_memory_the_driver_does_not_give_is_left_out(self):
+        facts = self.page[self.page.index("readonly property var facts:"):]
+        gpu = facts[facts.index("if (gpu)"):facts.index("return []")]
+        self.assertIn("gpu.vramTotal > 0", gpu)
+        self.assertNotIn("—", gpu)
+
 
 if __name__ == "__main__":
     unittest.main()

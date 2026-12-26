@@ -128,6 +128,11 @@ private Q_SLOTS:
         // an empty CD tray: a device, and nothing to read
         write(sys + QStringLiteral("/block/sr0/device/model"), "DVD\n");
         write(sys + QStringLiteral("/block/sr0/size"), "0\n");
+        // a disc in the drive and a floppy drive are no disks either
+        write(sys + QStringLiteral("/block/sr1/device/model"), "DVD\n");
+        write(sys + QStringLiteral("/block/sr1/size"), "2097151\n");
+        write(sys + QStringLiteral("/block/fd0/device/modalias"), "platform:floppy\n");
+        write(sys + QStringLiteral("/block/fd0/size"), "8\n");
         QCOMPARE(physicalDisks(sys), (QStringList{QStringLiteral("nvme0n1"), QStringLiteral("sda")}));
 
         const DiskInfo info = readDiskInfo(QStringLiteral("nvme0n1"), sys);
@@ -236,6 +241,24 @@ private Q_SLOTS:
         QCOMPARE(pciName(ids, QStringLiteral("0x8086"), QStringLiteral("0x9a49")),
                  QStringLiteral("Intel Corporation TigerLake-LP GT2 [Iris Xe Graphics]"));
         QCOMPARE(pciName(ids, QStringLiteral("0x8086"), QStringLiteral("0x0000")), QString());
+    }
+
+    void shortGpuNames()
+    {
+        // the name on the box, not the maker's full name and the chip
+        QCOMPARE(shortGpuName(QStringLiteral("NVIDIA Corporation G73 [GeForce 7300 GT]")), QStringLiteral("GeForce 7300 GT"));
+        QCOMPARE(shortGpuName(QStringLiteral("Advanced Micro Devices, Inc. [AMD/ATI] Navi 21 [Radeon RX 6800/6800 XT / 6900 XT]")),
+                 QStringLiteral("Radeon RX 6800/6800 XT / 6900 XT"));
+        QCOMPARE(shortGpuName(QStringLiteral("Intel Corporation TigerLake-LP GT2 [Iris Xe Graphics]")), QStringLiteral("Iris Xe Graphics"));
+        // no such name in pci.ids: the maker in short, then the chip
+        QCOMPARE(shortGpuName(QStringLiteral("Advanced Micro Devices, Inc. [AMD/ATI] Raphael")), QStringLiteral("AMD Raphael"));
+        QCOMPARE(shortGpuName(QStringLiteral("Intel Corporation HD Graphics 620")), QStringLiteral("Intel HD Graphics 620"));
+        QCOMPARE(shortGpuName(QStringLiteral("NVIDIA Corporation GB203")), QStringLiteral("NVIDIA GB203"));
+        // anything else stays as it is
+        QCOMPARE(shortGpuName(QStringLiteral("Red Hat, Inc. Virtio 1.0 GPU")), QStringLiteral("Red Hat, Inc. Virtio 1.0 GPU"));
+        QCOMPARE(shortGpuName(QStringLiteral("nouveau")), QStringLiteral("nouveau"));
+        QCOMPARE(shortGpuName(QStringLiteral("Some card []")), QStringLiteral("Some card []"));
+        QCOMPARE(shortGpuName(QString()), QString());
     }
 
     void gpus()

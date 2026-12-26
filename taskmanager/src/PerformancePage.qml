@@ -297,6 +297,8 @@ Item {
 
                         GridLayout {
                             id: bigNumbers
+                            // left out when empty, or its gap pushes the facts aside
+                            visible: page.bigFigures.length > 0
                             Layout.alignment: Qt.AlignTop
                             columns: 3
                             columnSpacing: Tokens.s7
@@ -340,7 +342,7 @@ Item {
                                     required property int index
                                     readonly property bool isValue: index % 2 === 1
                                     Layout.fillWidth: isValue
-                                    text: page.facts[Math.floor(index / 2)][index % 2]
+                                    text: (page.facts[Math.floor(index / 2)] ?? ["", ""])[index % 2]
                                     color: isValue ? Tokens.textPrimary : Tokens.textSecondary
                                     font: Tokens.body
                                 }

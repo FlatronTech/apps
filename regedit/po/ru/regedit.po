@@ -265,7 +265,7 @@ msgstr "Данные"
 
 msgctxt "@option:check"
 msgid "Match whole string only"
-msgstr "Только целое слово"
+msgstr "Только строка целиком"
 
 msgctxt "@title:window"
 msgid "Add to Favorites"
@@ -297,13 +297,13 @@ msgstr "Из этого файла здесь нечего импортиров�
 msgid "One value will be changed. A copy of each file is kept first."
 msgid_plural "%1 values will be changed. A copy of each file is kept first."
 msgstr[0] "Будет изменено %1 значение. Предварительно будет сохранена копия каждого файла."
-msgstr[1] "Будут изменены %1 значения. Предварительно будет сохранена копия каждого файла."
+msgstr[1] "Будет изменено %1 значения. Предварительно будет сохранена копия каждого файла."
 msgstr[2] "Будет изменено %1 значений. Предварительно будет сохранена копия каждого файла."
 
 msgid "One value is skipped: its key is not here, or cannot be changed."
 msgid_plural "%1 values are skipped: their key is not here, or cannot be changed."
 msgstr[0] "%1 значение пропущено: его ключ отсутствует или не может быть изменён."
-msgstr[1] "%1 значения пропущены: их ключ отсутствует или не может быть изменён."
+msgstr[1] "%1 значения пропущено: их ключ отсутствует или не может быть изменён."
 msgstr[2] "%1 значений пропущено: их ключ отсутствует или не может быть изменён."
 
 msgctxt "@title:window"
@@ -396,7 +396,7 @@ msgstr "Не удалось сохранить файл: %1"
 msgid "Exported one key."
 msgid_plural "Exported %1 keys."
 msgstr[0] "Экспортирован %1 ключ."
-msgstr[1] "Экспортированы %1 ключа."
+msgstr[1] "Экспортировано %1 ключа."
 msgstr[2] "Экспортировано %1 ключей."
 
 msgid "The file could not be opened."
@@ -408,7 +408,7 @@ msgstr "Этот файл не был создан Редактором реес
 msgid "Imported one value."
 msgid_plural "Imported %1 values."
 msgstr[0] "Импортировано %1 значение."
-msgstr[1] "Импортированы %1 значения."
+msgstr[1] "Импортировано %1 значения."
 msgstr[2] "Импортировано %1 значений."
 
 msgctxt "@item the top of the registry tree"
@@ -416,10 +416,10 @@ msgid "Computer"
 msgstr "Компьютер"
 
 msgid "Read only: this file comes with the %1 package, and an edit here would stop updates from changing it."
-msgstr "Только для чтения: этот файл входит в пакет %1, и изменение здесь помешает обновлениям обновлять его."
+msgstr "Только для чтения: этот файл входит в пакет %1, и его изменение помешает обновлению пакета."
 
 msgid "%1 can't be changed in Registry Editor: a program running as root would load what it names."
-msgstr "%1 нельзя изменить в Редакторе реестра: программа, запущенная от имени root, загрузит указанное там содержимое."
+msgstr "%1 нельзя изменить в Редакторе реестра: программа, запущенная от имени root, загрузит указанный в нём путь."
 
 msgid "This file comes with a package and is read only here."
 msgstr "Этот файл входит в пакет и доступен здесь только для чтения."

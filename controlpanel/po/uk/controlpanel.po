@@ -58,7 +58,7 @@ msgstr "Видалити програму"
 
 msgctxt "@action:button"
 msgid "Choose default apps"
-msgstr "Вибрати програми за замовчуванням"
+msgstr "Вибрати типові програми"
 
 msgctxt "@title Control Panel category"
 msgid "User Accounts"
@@ -114,7 +114,7 @@ msgstr "Автовідтворення"
 
 msgctxt "@info"
 msgid "What happens when you plug in a drive or a phone"
-msgstr "Що відбувається при підключенні накопичувача або телефону"
+msgstr "Що відбувається під час підключення накопичувача або телефону"
 
 msgctxt "@title Control Panel item"
 msgid "Bluetooth Devices"
@@ -134,7 +134,7 @@ msgstr "Налаштування дати, часу та часового поя
 
 msgctxt "@title Control Panel item"
 msgid "Default Programs"
-msgstr "Програми за замовчуванням"
+msgstr "Типові програми"
 
 msgctxt "@info"
 msgid "Which app opens your files and links"
@@ -214,7 +214,7 @@ msgstr "Кнопки, швидкість вказівника та прокру�
 
 msgctxt "@title Control Panel item"
 msgid "Network and Sharing Center"
-msgstr "Центр мережних підключень і спільного доступу"
+msgstr "Центр мережевих підключень і спільного доступу"
 
 msgctxt "@info"
 msgid "Your connections and how they are set up"
@@ -234,7 +234,7 @@ msgstr "Телефон"
 
 msgctxt "@info"
 msgid "Link your phone to this PC"
-msgstr "Прив’язка телефону до цього ПК"
+msgstr "Зв’язування телефону з цим ПК"
 
 msgctxt "@title Control Panel item"
 msgid "Power Options"
@@ -671,11 +671,11 @@ msgstr "Приховані файли та розширення імен фай�
 
 msgctxt "@info:search words, comma separated"
 msgid "folder options, files, extension, hidden"
-msgstr "параметри папок, файли, розширення, приховані, folder options, hidden"
+msgstr "параметри тек, параметри папок, файли, розширення, приховані, folder options, hidden"
 
 msgctxt "@action:button"
 msgid "Show hidden files and folders"
-msgstr "Показувати приховані файли й папки"
+msgstr "Показувати приховані файли й теки"
 
 msgctxt "@action:button"
 msgid "Show file name extensions"
@@ -735,7 +735,7 @@ msgstr "Змінити параметри сенсорної панелі"
 
 msgctxt "@title Control Panel item"
 msgid "Pen and Touch"
-msgstr "Перо та сенсорний ввід"
+msgstr "Перо та сенсорне введення"
 
 msgctxt "@info"
 msgid "Pen buttons and the tablet area"
@@ -767,11 +767,11 @@ msgstr "Змінити системні звуки"
 
 msgctxt "@action:button"
 msgid "Link your phone"
-msgstr "Прив’язати телефон"
+msgstr "Зв’язати телефон"
 
 msgctxt "@info:search words, comma separated"
 msgid "battery, sleep, hibernate, power plan"
-msgstr "батарея, акумулятор, сон, глибокий сон, схема живлення, battery, sleep, power plan"
+msgstr "батарея, акумулятор, сон, гібернація, глибокий сон, схема живлення, battery, sleep, power plan"
 
 msgctxt "@action:button"
 msgid "Change when the PC sleeps"
@@ -867,7 +867,7 @@ msgstr "очищення диска, місце на диску, диск, на�
 
 msgctxt "@info:search words, comma separated"
 msgid "about, computer name, ram, version"
-msgstr "про систему, назва комп’ютера, озу, оперативна пам’ять, версія, about, computer name"
+msgstr "про систему, назва комп’ютера, озп, оперативна пам’ять, версія, about, computer name"
 
 msgctxt "@action:button"
 msgid "View amount of RAM and processor speed"

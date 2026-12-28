@@ -46,7 +46,7 @@ msgstr "Не удалось записать файл PDF."
 
 msgctxt "@info"
 msgid "The file could not be saved there."
-msgstr "Не удалось сохранить файл в это расположение."
+msgstr "Не удалось сохранить файл в эту папку."
 
 msgctxt "@info"
 msgid "There is nothing to save yet. Scan a page first."

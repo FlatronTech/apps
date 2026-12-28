@@ -376,7 +376,7 @@ msgid "There is already a value named %1."
 msgstr "Значення з назвою %1 уже існує."
 
 msgid "Open a folder first, then add the value there."
-msgstr "Спочатку відкрийте папку, а потім додайте туди значення."
+msgstr "Спочатку відкрийте теку, а потім додайте туди значення."
 
 msgid "This is not a valid value: %1"
 msgstr "Це недійсне значення: %1"
@@ -419,7 +419,7 @@ msgid "Read only: this file comes with the %1 package, and an edit here would st
 msgstr "Лише для читання: цей файл належить до пакунка %1, і редагування тут завадить оновленням змінювати його."
 
 msgid "%1 can't be changed in Registry Editor: a program running as root would load what it names."
-msgstr "%1 не можна змінити в Редакторі реєстру: програма, запущена від root, завантажить те, що вказано в ньому."
+msgstr "%1 не можна змінити в Редакторі реєстру: програма, запущена від root, завантажує те, що вказано в цьому файлі."
 
 msgid "This file comes with a package and is read only here."
 msgstr "Цей файл належить до пакунка і тут доступний лише для читання."

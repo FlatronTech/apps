@@ -78,7 +78,7 @@ msgstr "Додатковий екран лише для спільного до�
 
 msgctxt "@info"
 msgid "After Share, drag over the part of your screens to share."
-msgstr "Після натискання «Поділитися» проведіть по тій частині екранів, якою хочете поділитися."
+msgstr "Після натискання «Поділитися» виділіть потрібну частину екрана."
 
 msgctxt "@info"
 msgid "No windows to share"
@@ -86,7 +86,7 @@ msgstr "Немає вікон для спільного доступу"
 
 msgctxt "@info"
 msgid "Nothing to share here"
-msgstr "Тут немає чим поділитися"
+msgstr "Тут нічим поділитися"
 
 msgctxt "@info"
 msgid "Open the window you want to share and it shows up here."

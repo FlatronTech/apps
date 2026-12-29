@@ -99,6 +99,22 @@ private Q_SLOTS:
         QVERIFY(sleeper.waitForFinished(5000));
     }
 
+    void forceSignalUsesTheVerifiedIdentity()
+    {
+        QProcess sleeper;
+        sleeper.start(QStringLiteral("sleep"), {QStringLiteral("30")});
+        QVERIFY2(sleeper.waitForStarted(5000), "sleep(1) is needed by this test");
+        const int pid = int(sleeper.processId());
+        const ProcIdentity real = readIdentity(pid, QStringLiteral("/proc"));
+        QVERIFY(real.isValid());
+
+        const ProcIdentity stale{pid, real.startTime + 1};
+        QCOMPARE(sendSignalToIdentity(stale, SIGKILL, QStringLiteral("/proc")), SignalOutcome::Refused);
+        QCOMPARE(sleeper.state(), QProcess::Running);
+        QCOMPARE(sendSignalToIdentity(real, SIGKILL, QStringLiteral("/proc")), SignalOutcome::Sent);
+        QVERIFY(sleeper.waitForFinished(5000));
+    }
+
     void anEmptyProcTreeRefusesEverything()
     {
         QTemporaryDir empty;

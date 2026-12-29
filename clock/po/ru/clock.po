@@ -212,11 +212,11 @@ msgstr "Всего"
 
 msgctxt "@info lap"
 msgid "Fastest"
-msgstr "Быстрейший"
+msgstr "Лучший"
 
 msgctxt "@info lap"
 msgid "Slowest"
-msgstr "Медленнейший"
+msgstr "Худший"
 
 msgctxt "@action:button"
 msgid "Delete timer"
@@ -810,19 +810,19 @@ msgstr[2] "%1 минут"
 
 msgctxt "@info"
 msgid "Rings in less than a minute"
-msgstr "Прозвонит меньше чем через минуту"
+msgstr "Сработает менее чем через минуту"
 
 msgctxt "@info %1 is a length of time"
 msgid "Rings in %1"
-msgstr "Прозвонит через %1"
+msgstr "Сработает через %1"
 
 msgctxt "@info %1 and %2 are lengths of time"
 msgid "Rings in %1, %2"
-msgstr "Прозвонит через %1, %2"
+msgstr "Сработает через %1, %2"
 
 msgctxt "@info"
 msgid "Snoozed until %1"
-msgstr "Отложено до %1"
+msgstr "Отложен до %1"
 
 msgctxt "@info"
 msgid "Tomorrow"

@@ -162,7 +162,7 @@ msgstr "Центр специальных возможностей"
 
 msgctxt "@info"
 msgid "Make your PC easier to see, hear and use"
-msgstr "Сделайте экран, звук и управление ПК удобнее"
+msgstr "Настройка экрана, звука и управления для удобства"
 
 msgctxt "@title Control Panel item"
 msgid "Email Accounts"
@@ -186,7 +186,7 @@ msgstr "Параметры индексирования"
 
 msgctxt "@info"
 msgid "Where search looks for your files"
-msgstr "Где поиск ищет ваши файлы"
+msgstr "Папки, в которых выполняется поиск файлов"
 
 msgctxt "@title Control Panel item"
 msgid "Internet Options"
@@ -310,7 +310,7 @@ msgstr "Приложения, запускаемые при входе в сис
 
 msgctxt "@title Control Panel item"
 msgid "Storage"
-msgstr "Память"
+msgstr "Хранилище"
 
 msgctxt "@info"
 msgid "Free up space and see what uses it"
@@ -947,7 +947,7 @@ msgstr "Подключение к удалённому рабочему стол
 
 msgctxt "@info"
 msgid "Show and use another PC from this one"
-msgstr "Просмотр и использование другого ПК с этого компьютера"
+msgstr "Просмотр и управление другим ПК с этого компьютера"
 
 msgctxt "@action:button"
 msgid "Up one level"

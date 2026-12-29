@@ -221,7 +221,7 @@ msgstr "На этом ПК установлена графика Intel."
 
 msgctxt "@info"
 msgid "This graphics card isn't one this panel knows."
-msgstr "Эта видеокарта не поддерживается данной панелью."
+msgstr "Эта видеокарта не поддерживается этой панелью."
 
 msgctxt "@info"
 msgid "This panel shows and changes the settings of AMD Radeon cards, and shows NVIDIA cards. Your card sets itself up: there is nothing to change here. Display settings are in Settings > Display."
@@ -229,7 +229,7 @@ msgstr "Эта панель отображает и изменяет парам�
 
 msgctxt "@info"
 msgid "This card runs on an older driver, so its settings can't be changed here."
-msgstr "Эта карта использует устаревший драйвер, поэтому её параметры нельзя изменить здесь."
+msgstr "Эта видеокарта работает с устаревшим драйвером, поэтому её параметры нельзя изменить здесь."
 
 msgctxt "@label graphics card use"
 msgid "GPU"
@@ -369,7 +369,7 @@ msgstr "Видеокарта вернулась к своим стандартн
 
 msgctxt "@info"
 msgid "Your settings are on. They come back each time the PC starts."
-msgstr "Ваши настройки применены. Они будут автоматически восстанавливаться при каждом запуске ПК."
+msgstr "Ваши настройки применены. Они будут применяться при каждом запуске ПК."
 
 msgctxt "@info"
 msgid "This card can't be found anymore. Close the panel and open it again."

@@ -74,7 +74,7 @@ msgstr "Ожидание"
 
 msgctxt "@info:status a process waiting on the disk"
 msgid "On the disk"
-msgstr "На диске"
+msgstr "Ожидает диск"
 
 msgctxt "@info:status a process stopped by a signal"
 msgid "Suspended"
@@ -584,7 +584,7 @@ msgstr "Удалось снизить только приоритет ввода
 
 msgctxt "@title"
 msgid "Run new task"
-msgstr "Создать задачу"
+msgstr "Запустить новую задачу"
 
 msgctxt "@info"
 msgid "Type the name of a program and Raye will open it for you."
@@ -828,7 +828,7 @@ msgstr "Процесс получил запрос на закрытие, но �
 
 msgctxt "@info"
 msgid "Programs with a window can't run as root. Open it the usual way: it asks for the password when it needs it."
-msgstr "Программы с окном нельзя запускать от имени root. Откройте программу обычным способом: она сама запросит пароль при необходимости."
+msgstr "Графические программы нельзя запускать от имени root. Откройте программу обычным способом: она сама запросит пароль при необходимости."
 
 msgctxt "@info"
 msgid "The password wasn't given, so nothing ran."
@@ -840,7 +840,7 @@ msgstr "Запуск от имени root не разрешён."
 
 msgctxt "@info"
 msgid "It stopped with error code %1."
-msgstr "Завершилось с кодом ошибки %1."
+msgstr "Процесс завершился с кодом ошибки %1."
 
 msgctxt "@info:placeholder"
 msgid "For example: notepad"
@@ -856,7 +856,7 @@ msgstr "Готово. Вывод:"
 
 msgctxt "@info"
 msgid "For commands without a window. What they write shows up here when they finish."
-msgstr "Для команд без окна. Их вывод появится здесь после завершения."
+msgstr "Для консольных команд. Их вывод появится здесь после завершения."
 
 msgctxt "@action:button"
 msgid "Close"
@@ -868,7 +868,7 @@ msgstr "Поддержка программ Windows"
 
 msgctxt "@title:column share of the graphics card"
 msgid "GPU"
-msgstr "GPU"
+msgstr "ГП"
 
 msgctxt "@option:check show a graph for each logical processor"
 msgid "One graph per logical processor"
@@ -890,27 +890,22 @@ msgctxt "@title:column processor time used"
 msgid "CPU time"
 msgstr "Время ЦП"
 
-# Machine translation (2026-12), please review.
 msgctxt "@info:status a count"
 msgid "Processes: %1"
-msgstr "Процессы: %1"
+msgstr "Процессов: %1"
 
-# Machine translation (2026-12), please review.
 msgctxt "@info:status a share of the processor"
 msgid "CPU usage: %1"
 msgstr "Загрузка ЦП: %1"
 
-# Machine translation (2026-12), please review.
 msgctxt "@info:status a share of the memory"
 msgid "Memory in use: %1"
 msgstr "Используется памяти: %1"
 
-# Machine translation (2026-12), please review.
 msgctxt "@action:button show the open apps alone, in a small window"
 msgid "Fewer details"
 msgstr "Меньше"
 
-# Machine translation (2026-12), please review.
 msgctxt "@action:button show the full window"
 msgid "More details"
 msgstr "Подробнее"

@@ -78,7 +78,7 @@ msgstr "Дополнительный экран только для демонс
 
 msgctxt "@info"
 msgid "After Share, drag over the part of your screens to share."
-msgstr "После нажатия «Поделиться» выделите область экрана, которой хотите поделиться."
+msgstr "После нажатия кнопки «Поделиться» выделите нужную область экрана."
 
 msgctxt "@info"
 msgid "No windows to share"
@@ -86,7 +86,7 @@ msgstr "Нет окон для демонстрации"
 
 msgctxt "@info"
 msgid "Nothing to share here"
-msgstr "Здесь нечем поделиться"
+msgstr "Нет доступных источников"
 
 msgctxt "@info"
 msgid "Open the window you want to share and it shows up here."

@@ -46,7 +46,7 @@ msgstr "Не вдалося записати PDF."
 
 msgctxt "@info"
 msgid "The file could not be saved there."
-msgstr "Не вдалося зберегти файл туди."
+msgstr "Не вдалося зберегти файл у вибране місце."
 
 msgctxt "@info"
 msgid "There is nothing to save yet. Scan a page first."
@@ -66,7 +66,7 @@ msgstr "Сканування…"
 
 msgctxt "@info"
 msgid "The scanner sent nothing readable. Try again."
-msgstr "Сканер не надіслав нічого придатного для читання. Спробуйте ще раз."
+msgstr "Сканер повернув нечитабельні дані. Спробуйте ще раз."
 
 msgctxt "@info"
 msgid "The page could not be kept. Is the disk full?"
@@ -74,7 +74,7 @@ msgstr "Не вдалося зберегти сторінку. Диск запо
 
 msgctxt "@info"
 msgid "Pick a folder on this computer."
-msgstr "Виберіть папку на цьому комп’ютері."
+msgstr "Виберіть теку на цьому комп’ютері."
 
 msgctxt "@info %1 is a file name"
 msgid "Saved as %1."
@@ -162,7 +162,7 @@ msgid "The scanned picture"
 msgstr "Відскановане зображення"
 
 msgid "Ready to scan"
-msgstr "Готовий до сканування"
+msgstr "Готово до сканування"
 
 msgid "Turn your scanner on and connect it to your network or to a USB port, then look again."
 msgstr "Увімкніть сканер і підключіть його до мережі або до USB-порту, а потім перевірте знову."

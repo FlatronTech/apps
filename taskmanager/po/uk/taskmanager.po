@@ -272,7 +272,7 @@ msgstr "Швидкодія"
 
 msgctxt "@title:tab"
 msgid "Startup apps"
-msgstr "Програми автозапуску"
+msgstr "Програми автозавантаження"
 
 msgctxt "@title:tab"
 msgid "Users"
@@ -760,7 +760,7 @@ msgstr "Не вдалося зберегти зміну."
 
 msgctxt "@title"
 msgid "Startup apps"
-msgstr "Програми автозапуску"
+msgstr "Програми автозавантаження"
 
 msgctxt "@action:button stop an app starting at sign-in"
 msgid "Disable"
@@ -828,7 +828,7 @@ msgstr "Йому вже надіслано запит на закриття, а�
 
 msgctxt "@info"
 msgid "Programs with a window can't run as root. Open it the usual way: it asks for the password when it needs it."
-msgstr "Програми з вікном не можна запускати від імені root. Відкрийте її звичайним способом: вона запитає пароль, коли знадобиться."
+msgstr "Програми з вікном не можна запускати від імені root. Відкривайте їх звичайним способом: вони самі запитають пароль, коли знадобиться."
 
 msgctxt "@info"
 msgid "The password wasn't given, so nothing ran."
@@ -840,7 +840,7 @@ msgstr "Запуск із правами root не було дозволено."
 
 msgctxt "@info"
 msgid "It stopped with error code %1."
-msgstr "Зупинилося з кодом помилки %1."
+msgstr "Завершилося з кодом помилки %1."
 
 msgctxt "@info:placeholder"
 msgid "For example: notepad"

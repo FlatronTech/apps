@@ -201,7 +201,7 @@ msgstr "Змінюйте параметри цієї карти: швидкод�
 
 msgctxt "@info"
 msgid "It comes with the NVIDIA driver, which Raye installs when the PC is online. Check Settings > Raye Update > Optional updates."
-msgstr "Вона постачається з драйвером NVIDIA, який Raye встановлює, коли ПК у мережі. Перевірте Параметри > Оновлення Raye > Додаткові оновлення."
+msgstr "Вона постачається з драйвером NVIDIA, який Raye встановлює, коли ПК у мережі. Перевірте розділ «Параметри > Оновлення Raye > Додаткові оновлення»."
 
 msgctxt "@action:button"
 msgid "Open"
@@ -221,11 +221,11 @@ msgstr "Цей ПК має графіку Intel."
 
 msgctxt "@info"
 msgid "This graphics card isn't one this panel knows."
-msgstr "Ця панель не знає цієї відеокарти."
+msgstr "Ця відеокарта не підтримується цією панеллю."
 
 msgctxt "@info"
 msgid "This panel shows and changes the settings of AMD Radeon cards, and shows NVIDIA cards. Your card sets itself up: there is nothing to change here. Display settings are in Settings > Display."
-msgstr "Ця панель показує та змінює параметри карт AMD Radeon і показує карти NVIDIA. Ваша карта налаштовується сама: тут немає чого змінювати. Параметри дисплея містяться в розділі Параметри > Дисплей."
+msgstr "Ця панель показує та змінює параметри карт AMD Radeon і показує карти NVIDIA. Ваша карта налаштовується сама: тут немає чого змінювати. Параметри дисплея доступні в розділі «Параметри > Дисплей»."
 
 msgctxt "@info"
 msgid "This card runs on an older driver, so its settings can't be changed here."
@@ -285,7 +285,7 @@ msgstr "Вентилятор"
 
 msgctxt "@info"
 msgid "Stopped while cool"
-msgstr "Зупинено, поки прохолодна"
+msgstr "Зупинено (низька температура)"
 
 msgctxt "@label"
 msgid "Driver"
@@ -345,7 +345,7 @@ msgstr "Обмеження потужності"
 
 msgctxt "@info"
 msgid "The most power the card may draw. Lower runs cooler and quieter, higher can be a little faster."
-msgstr "Максимальна потужність, яку може споживати карта. Нижче значення працює прохолодніше та тихіше, вище може бути трохи швидшим."
+msgstr "Максимальна потужність, яку може споживати карта. Нижче значення забезпечує тихішу роботу й нижчу температуру, а вище може трохи підвищити швидкодію."
 
 msgctxt "@action:button the card's own power limit"
 msgid "Default"
@@ -385,4 +385,4 @@ msgstr "Карта відхилила частину змін. Скориста�
 
 msgctxt "@info"
 msgid "Root access is needed to change the card, and it can't be asked for here."
-msgstr "Для зміни параметрів карти потрібні права root, але тут їх не можна запитати."
+msgstr "Для зміни параметрів карти потрібні права root, і тут неможливо їх отримати."

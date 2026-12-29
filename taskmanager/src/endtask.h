@@ -75,8 +75,8 @@ enum class SignalOutcome {
     Failed, // the kernel refused the signal (not ours to signal)
 };
 
-// Sends signalNumber to identity, and only to it: the start time is read
-// again from /proc and compared first.
+// Sends signalNumber to identity, and only to it: a pidfd pins the process,
+// then its start time is checked before the signal is sent through that fd.
 //
 // procRoot is "/proc" outside the tests; they hand it a tree of their
 // own.

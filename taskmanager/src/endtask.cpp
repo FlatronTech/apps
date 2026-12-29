@@ -8,6 +8,8 @@
 
 #include <cerrno>
 #include <csignal>
+#include <sys/syscall.h>
+#include <unistd.h>
 
 namespace Raye::TaskManager
 {
@@ -63,18 +65,34 @@ SignalOutcome sendSignalToIdentity(const ProcIdentity &identity, int signalNumbe
     if (!identity.isValid()) {
         return SignalOutcome::Refused;
     }
-    // read the start time again, as late as possible: the window between
-    // this check and the kill() below is the only one left, and the
-    // kernel does not reuse a number inside it
+
+#if defined(SYS_pidfd_open) && defined(SYS_pidfd_send_signal)
+    // A check followed by kill(pid) is still racy: the process can exit and
+    // the kernel can reuse its PID between those calls. Open a pidfd first,
+    // then verify that it refers to the requested start time. Even if that
+    // process exits after the check, pidfd_send_signal cannot target its
+    // replacement.
+    const int pidfd = int(::syscall(SYS_pidfd_open, identity.pid, 0));
+    if (pidfd < 0) {
+        return errno == ESRCH ? SignalOutcome::Refused : SignalOutcome::Failed;
+    }
     if (!readIdentity(identity.pid, procRoot).sameAs(identity)) {
+        ::close(pidfd);
         return SignalOutcome::Refused;
     }
-    if (::kill(identity.pid, signalNumber) == 0) {
+
+    const long result = ::syscall(SYS_pidfd_send_signal, pidfd, signalNumber, nullptr, 0);
+    const int signalError = errno;
+    ::close(pidfd);
+    if (result == 0) {
         return SignalOutcome::Sent;
     }
-    // ESRCH means it went away between the check and the call: that is
-    // the race losing cleanly, not a failure to report to the user
-    return errno == ESRCH ? SignalOutcome::Refused : SignalOutcome::Failed;
+    return signalError == ESRCH ? SignalOutcome::Refused : SignalOutcome::Failed;
+#else
+    Q_UNUSED(signalNumber)
+    Q_UNUSED(procRoot)
+    return SignalOutcome::Failed;
+#endif
 }
 
 QStringList reniceAsRoot(const ProcIdentity &identity, int nice, const QString &renice)

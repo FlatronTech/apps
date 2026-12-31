@@ -385,4 +385,4 @@ msgstr "Karta odrzuciła część zmian. Użyj opcji Przywróć domyślne, jeśl
 
 msgctxt "@info"
 msgid "Root access is needed to change the card, and it can't be asked for here."
-msgstr "Do zmiany ustawień karty wymagane są uprawnienia administratora (root), o które nie można tu poprosić."
+msgstr "Do zmiany ustawień karty wymagane są uprawnienia roota, o które nie można tu poprosić."

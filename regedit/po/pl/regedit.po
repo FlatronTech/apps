@@ -367,7 +367,7 @@ msgid "Type a whole number."
 msgstr "Wpisz liczbę całkowitą."
 
 msgid "Type yes or no."
-msgstr "Wpisz tak lub nie."
+msgstr "Wpisz yes lub no."
 
 msgid "This value must stay on one line."
 msgstr "Ta wartość musi mieścić się w jednym wierszu."
